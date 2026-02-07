@@ -1,0 +1,208 @@
+🎉 **AI FUTBOL ANALİZ ARACI - v2.0 HAZIR!**
+
+⚽ Tüm Yeni Özellikler Aktif ve Çalışmaya Hazır!
+
+═══════════════════════════════════════════════════════════════════════
+
+## 🚀 HEMEN BAŞLAMAK İÇİN:
+
+```bash
+python main.py
+```
+
+**VEYA** RUN.bat dosyasını çift tıkla!
+
+═══════════════════════════════════════════════════════════════════════
+
+## ✨ YENİ ÖZELLİKLER (v2.0):
+
+### 1️⃣ 📸 Video Kalitesi İyileştirme
+✅ Bilateral Filter → Gürültüyü azaltır
+✅ CLAHE Contrast → Arka plandaki oyuncuları daha görünür yapar
+✅ Sharpening → Detayları keskinleştirir
+**Sonuç**: Düşük kaliteli videolar da çalışır! 📹
+
+### 2️⃣ ⚽ Top Takibi (Ball Tracking)
+✅ Topun hareketinin izini gösterir
+✅ Turuncu→Sarı gradiyent renk
+✅ Son 30 frame'de geçtiği yolu gösterir
+**Görmek için**: Video oynarken topun arkasındaki çizgiyi izleyin!
+
+### 3️⃣ 🎯 4-Nokta Kale Seçimi
+✅ Manuel olarak 4 köşe noktasıyla kale tanımlanır
+✅ Sarı çokgen ile kale alanı gösterilir
+✅ cv2.pointPolygonTest() ile piksel-perfect gol tespiti
+✅ Seçim sırası: Üst-sol → Üst-sağ → Alt-sağ → Alt-sol
+**Avantaj**: Eğik kaleler de çalışır!
+
+### 4️⃣ 🤖 İyileştirilmiş AI Kale Tespiti
+✅ Önce otomatik tespit denenir
+✅ Frame otomatik iyileştirilir (daha iyi sonuç)
+✅ Başarısız → Manuel 4-nokta seçim yapabilirsiniz
+✅ Yapay zeka konfidansı gösterilir
+
+═══════════════════════════════════════════════════════════════════════
+
+## 📂 DOSYA YAPISI:
+
+main.py ......................... ✨ **ANA PROGRAM (v2.0)**
+├─ Video kalitesi iyileştirme
+├─ Top trail tracking
+├─ 4-nokta kale seçimi
+└─ Geliştirilmiş gol tespiti
+
+YENI_OZELLIKLER.md .............. 📖 Detaylı rehber
+README.md ....................... 📚 Tam dokümantasyon
+test_setup.py ................... ✔️ Sistem kontrol
+RUN.bat ......................... 🖱️ Hızlı başlatıcı
+yolov8n.pt ...................... 🤖 AI Modeli
+
+═══════════════════════════════════════════════════════════════════════
+
+## 🎮 PROGRAM AKIŞI:
+
+1. MODEL SEÇIM
+   └─ Boş Enter = YOLOv8n (hızlı)
+
+2. VİDEO SEÇIM  
+   └─ Dosya seçici açılır
+
+3. KALE TESPİTİ
+   ├─ AI otomatik dener
+   └─ Başarısız = Manual seçim
+
+4. MANUAL KALE SEÇME (4 Nokta)
+   ├─ 1. ÜSTE-SOL'ü tıkla
+   ├─ 2. ÜSTE-SAĞ'ı tıkla
+   ├─ 3. ALTSA-SAĞ'ı tıkla
+   ├─ 4. ALTS-SOL'ü tıkla
+   └─ Otomatik biter
+
+5. ANALİZ BAŞLAR
+   ├─ Sarı çokgen = Kale alanı
+   ├─ Turuncu çizgi = Top izi
+   ├─ Yeşil kutu = Oyuncular
+   ├─ Skor güncellenir
+   └─ Q tuşu = Çık
+
+6. SONUÇ
+   └─ Toplam gol + zamanları
+
+═══════════════════════════════════════════════════════════════════════
+
+## 📊 EKRANDA GÖRÜNENLER:
+
+Video Penceresinde:
+┌─────────────────────────────────────────┐
+│                                           │
+│    🟢 Yeşil kutular = Oyuncular          │
+│    ⚽ Turuncu çizgi = Top izi             │
+│    🟨 Sarı çokgen = Kale sınırı          │
+│    🟨 Küçük daireler = Kale köşeleri     │
+│    🟢 Top tespit mesajı                  │
+│                                           │
+│  Sağ Üste: CANLI SKOR                    │
+│  ├─ A - B (skorlar)                      │
+│  ├─ Ball: DETECTED (top durumu)          │
+│  └─ Zaman, Kare sayısı                   │
+│                                           │
+└─────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════
+
+## ⚙️ AYARLANABILIR PARAMETRELER:
+
+main.py içinde düzenleyebilirsiniz:
+
+1. Top trail uzunluğu:
+   self.max_trail_length = 30  # Varsayılan
+   # 15 = kısa iz, 60 = uzun iz
+
+2. Gol cooldown süresi:
+   self.goal_cooldown = 5.0  # Varsayılan (saniye)
+   # 3.0 = daha hassas, 10.0 = daha toleranslı
+
+3. AI Confidence:
+   conf=0.3  # Düşük = hassas, yüksek = katı
+
+═══════════════════════════════════════════════════════════════════════
+
+## 🎥 EN İYİ SONUÇLAR İÇİN:
+
+✅ Video Kalitesi:
+   - Minimum 480p (daha iyi 1080p+)
+   - İyi aydınlanma
+   - Sabit kamera
+
+✅ Video Uzunluğu:
+   - 3-10 dakika ideal
+   - Daha uzun = daha çok işleme süresi
+
+✅ Halı Saha:
+   - Kale net görülmeli
+   - Top tespiti önemli
+   - Oyuncu hareketleri belirgin
+
+⚠️ Sorun Olabilir:
+   - Çok karanlık video
+   - Hareketli kamera
+   - Çok küçük resim
+
+═══════════════════════════════════════════════════════════════════════
+
+## ✅ KONTROL LİSTESİ:
+
+✅ Video kalitesi iyileştirme aktif
+✅ Top takibi aktif
+✅ 4-nokta kale seçimi aktif
+✅ AI kale tespiti iyileştirilmiş
+✅ Tüm modüller yüklü
+✅ Syntax kontrolü geçildi
+✅ Hızlı başlatıcı hazır
+
+═══════════════════════════════════════════════════════════════════════
+
+## 🎯 SONRAKI ADIMLAR:
+
+1. Video hazırla
+2. python main.py çalıştır
+3. Video seç
+4. Kale tespit et (otomatik veya manual)
+5. Top izini ve skoru izle
+6. Analiz sonuçlarını görmek
+
+═══════════════════════════════════════════════════════════════════════
+
+## 🆘 SORUN GIDERME:
+
+**Q: Kale tespit edilmiyor**
+A: Manual olarak 4 nokta seçebilirsiniz. Program istemde bulunacak.
+
+**Q: Top takibi çalışmıyor**
+A: Video kalitesi kontrol edin. Kalınlıkları ayarlayabilirsiniz.
+
+**Q: Gol çok/az sayılıyor**
+A: goal_cooldown parametresini ayarlayın (3.0-10.0 arası)
+
+**Q: Video çok yavaş işleniyor**
+A: max_trail_length'i azaltın veya her 10. kareyi işleyin
+
+═══════════════════════════════════════════════════════════════════════
+
+## 📞 HER ŞEY HAZIR!
+
+Şimdi futbol maçını analiz etmeye başlayabilirsiniz! 🚀
+
+```bash
+python main.py
+```
+
+**veya**
+
+```bash
+RUN.bat
+```
+
+═══════════════════════════════════════════════════════════════════════
+
+Başarılar! ⚽🎉
