@@ -1,171 +1,185 @@
 # ⚽ Fusball - AI-Powered Futsal Match Analysis
 
-Futsal maçlarını otomatik olarak analiz eden, gol tespiti ve oyuncu takibi yapan AI destekli masaüstü uygulaması.
+An AI-powered futsal video analysis application with semantic segmentation, automatic goal detection, player tracking, and advanced computer vision features.
 
-## 🌟 Özellikler
+## 🌟 Features
 
-- ✅ **Otomatik Kurulum**: Virtual environment ve tüm kütüphaneler otomatik yüklenir
-- 🎯 **Gol Tespiti**: İki kale için otomatik gol algılama
-- 🏃 **Oyuncu Takibi**: ByteTrack ile oyuncu ID'leri ve hareket izleri
-- ⚪ **Beyaz Top Takibi**: HSV renk filtreleme ile özel beyaz top tespiti
-- 🎨 **Görüntü İyileştirme**: CLAHE, denoising, sharpening ile kalite artırma
-- 🚀 **GPU Desteği**: CUDA varsa otomatik GPU ile hızlı işleme
-- 🎮 **Otomatik Kale Tespiti**: 
-  - AI model ile otomatik tespit
-  - Beyaz çizgilerden tespit
-  - Saha çizgileri ile kale oluşturma
-  - Manuel 4-nokta seçim
+- ✅ **Auto Setup**: Virtual environment and all dependencies installed automatically on first run
+- 🎯 **Goal Detection**: Automatic detection of both goals using multiple methods
+- 🏃 **Player Tracking**: ByteTrack-based player ID assignment with movement trails
+- ⚪ **Ball Tracking**: Dual system — YOLO segmentation + HSV white color detection
+- 🎨 **Image Enhancement**: CLAHE, denoising, bilateral filtering, sharpening pipeline
+- 🚀 **GPU Support**: Automatic CUDA acceleration if an NVIDIA GPU is available
+- 🔍 **Semantic Segmentation**: Custom-trained YOLOv8 segmentation model
+- 🕐 **Critical Moments**: Automatic extraction and saving of key events
+- 🌍 **YOLO-World**: Open-vocabulary object detection support
+- 🗂️ **Dataset Tools**: Scripts for active labeling, frame extraction, and dataset cleaning
 
-## 📋 Gereksinimler
+## 📋 Requirements
 
 - Python 3.8+
-- (Opsiyonel) NVIDIA GPU + CUDA 11.8+ hızlı işleme için
+- (Optional) NVIDIA GPU + CUDA 11.8+ for accelerated processing
 
-## 🚀 Kurulum ve Çalıştırma
-
-**Tek komutla başlat:**
+## 🚀 Quick Start
 
 ```bash
 python main.py
 ```
 
-Program otomatik olarak:
-1. Virtual environment oluşturur
-2. Tüm kütüphaneleri yükler (PyTorch, YOLO, OpenCV, vb.)
-3. GPU/CPU tespit eder
-4. Uygulamayı başlatır
+On first run the program automatically:
+1. Creates a virtual environment (`.venv`)
+2. Installs all dependencies (PyTorch, Ultralytics, OpenCV, Supervision, etc.)
+3. Detects available GPU/CPU
+4. Launches the analysis interface
 
-## 🎮 Kullanım
+## 🎮 Usage
 
-1. Programı başlat: `python main.py`
-2. Video dosyasını seç
-3. Kale alanlarını belirle (otomatik veya manuel)
-4. Analizi izle!
+1. Run `python main.py`
+2. Select a futsal video file
+3. Define goal areas (automatic or manual)
+4. Watch real-time analysis
 
-### Kısayol Tuşları
+### Keyboard Shortcuts
 
-- **Q** veya **ESC**: Analizi durdur
-- **Sol-Tık**: Kale noktası ekle (manuel seçimde)
-- **Sağ-Tık**: Son noktayı sil (manuel seçimde)
+| Key | Action |
+|-----|--------|
+| **Q** / **ESC** | Stop analysis |
+| **Left-Click** | Add goal point (manual mode) |
+| **Right-Click** | Remove last point (manual mode) |
 
-## 📊 Özellikler Detay
+## 📊 Feature Details
 
-### AI Model
-- **YOLOv8 Large**: Maksimum doğruluk için
-- **Fallback**: Medium → Nano modellere otomatik geçiş
-- **GPU Hızlandırma**: CUDA desteği ile 5-10x hızlı
+### AI Models
+- **Custom YOLOv8 Segmentation**: Trained on the custom futsal dataset (ball, player, goal)
+- **YOLOv8-World**: Open-vocabulary detection for flexible object queries
+- **Fallback chain**: Large → Medium → Small → Nano segmentation models
+- **GPU Acceleration**: 5–10× faster with CUDA
 
-### Top Tespiti
-- Dual sistem: YOLO + HSV beyaz renk tespiti
-- Çok küçük toplar için optimizasyon (30-7000px²)
-- Dairesellik kontrolü (>0.3)
+### Ball Detection
+- Dual pipeline: YOLO Segmentation + HSV white color filtering
+- Tuned for very small balls (30–7000 px²)
+- Circularity validation (>0.3)
 
-### Oyuncu Takibi
-- ByteTrack ile sürekli ID takibi
-- Minimum boyut filtresi (15x8px, 200px²)
-- Hareket izi gösterimi (20 nokta)
+### Player Tracking
+- ByteTrack continuous ID tracking
+- Minimum bounding box filter (15×8 px, 200 px²)
+- Movement trail visualization (20-point history)
 
-### Kale Tespiti Metodları
-1. **AI Model**: YOLOv8 ile otomatik tespit
-2. **Beyaz Çizgiler**: HSV ile beyaz direktler
-3. **Saha Çizgileri**: Yan çizgilerin kesişimi
-4. **Manuel**: 4-nokta polygon seçimi
+### Goal Detection Methods
+1. **AI Model** — segmentation-based automatic detection
+2. **White Lines** — HSV white post/line detection
+3. **Field Lines** — side line intersection analysis
+4. **Manual** — interactive 4-point polygon selection
 
-## 🛠️ Teknik Detaylar
+## 🛠️ Technical Details
 
-### Görüntü İyileştirme Pipeline
-- CLAHE kontrast iyileştirme (8.0 clipLimit)
-- Fast NL Means denoising
+### Image Enhancement Pipeline
+- CLAHE contrast enhancement (`clipLimit=8.0`)
+- Fast Non-Local Means denoising
 - Bilateral filtering
 - Unsharp masking
-- Gamma correction (1.25)
+- Gamma correction (γ = 1.25)
 - Multi-pass sharpening
 
-### Performans
-- Her 5. frame işlenir (optimal hız/kalite)
-- GPU ile: ~15-20 FPS
-- CPU ile: ~5-10 FPS
+### Performance
+- Frame-by-frame processing for maximum accuracy
+- GPU: ~15–20 FPS | CPU: ~5–10 FPS
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```
 fusball/
-├── main.py              # Ana uygulama (otomatik setup + GPU)
-├── main_opencv.py       # OpenCV versiyonu
-├── main_pyqt.py         # PyQt5 versiyonu
-├── main_demo.py         # Demo versiyonu
-├── .gitignore          # Git ignore dosyası
-├── .venv/              # Virtual environment (otomatik)
-└── README.md           # Bu dosya
+├── main.py                  # Main entry point (auto setup + GPU + segmentation)
+├── main_opencv.py           # Lightweight OpenCV-only version
+├── main_pyqt.py             # PyQt5 GUI version
+├── main_demo.py             # Demo / quick-test version
+├── train_segmentation.py    # Model training script
+├── video_to_frames.py       # Frame extraction utility
+├── find_halisaha.py         # Field-finder helper
+├── clean_bad_labels.py      # Dataset label cleaner
+├── make_yoloworld_model.py  # YOLO-World model builder
+├── scripts/
+│   ├── active_labeling_gui.py  # Active learning labeling GUI
+│   └── list_halisaha.py        # Field listing utility
+├── weights.pt               # Segmentation model weights
+├── RUN.bat                  # Windows one-click launcher
+└── README.md
 ```
 
-## 🔧 Manuel Kurulum (Opsiyonel)
+## 🗃️ Dataset
+
+The training dataset was created and annotated entirely by me and is publicly available on Roboflow Universe:
+
+**[Halisaha Top Oyuncu Kale Dataseti](https://universe.roboflow.com/a-rzlzb/halisaha-top-oyuncu-kale-dataseti)**
+
+It contains labeled images of futsal fields with three classes:
+- `top` — ball
+- `oyuncu` — player
+- `kale` — goal
+
+## 🔧 Manual Installation (Optional)
 
 ```bash
-# Repoyu klonla
+# Clone the repository
 git clone https://github.com/ceyhh/fusball.git
 cd fusball
 
-# Virtual environment manuel oluşturma
+# Create virtual environment
 python -m venv .venv
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Linux/Mac
+.venv\Scripts\activate       # Windows
+source .venv/bin/activate    # Linux / macOS
 
-# Kütüphaneleri manuel yükleme
+# Install dependencies
 pip install ultralytics supervision opencv-python numpy
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
 
-# Çalıştır
+# Run
 python main.py
 ```
 
-## 🎯 Kullanım Örnekleri
+## 🎯 Usage Examples
 
-### Basit Kullanım
 ```bash
+# Full analysis
 python main.py
-```
 
-### Demo Versiyonu (Hafif)
-```bash
+# Demo / lightweight mode
 python main_demo.py
-```
 
-### Windows Hızlı Başlatma
-```bash
+# Windows quick launch
 RUN.bat
 ```
 
-## 📝 Lisans
+## 📝 License
 
 MIT License
 
-## 👨‍💻 Katkıda Bulunma
+## 👨‍💻 Contributing
 
-1. Fork yapın
-2. Feature branch oluşturun (`git checkout -b feature/AmazingFeature`)
-3. Commit yapın (`git commit -m 'Add some AmazingFeature'`)
-4. Push edin (`git push origin feature/AmazingFeature`)
-5. Pull Request açın
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 🐛 Sorun Bildirimi
+## 🐛 Bug Reports
 
-Sorunları [Issues](https://github.com/ceyhh/fusball/issues) bölümünden bildirebilirsiniz.
+Please report issues via [GitHub Issues](https://github.com/ceyhh/fusball/issues).
 
-## 🎯 Gelecek Özellikler
+## 🎯 Roadmap
 
-- [ ] Pas analizi ve görselleştirme
-- [ ] Isı haritası (heatmap)
-- [ ] Video export özelliği
-- [ ] Takım formasyonu analizi
-- [ ] Gerçek zamanlı stream desteği
-- [ ] Web arayüzü
-- [ ] Çoklu kamera desteği
+- [ ] Pass analysis and visualization
+- [ ] Heatmap generation
+- [ ] Video export with annotations
+- [ ] Team formation analysis
+- [ ] Live stream support
+- [ ] Web interface
+- [ ] Multi-camera support
 
-## 📞 İletişim
+## 📞 Contact
 
 GitHub: [@ceyhh](https://github.com/ceyhh)
 
 ---
 
-⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
+⭐ If you find this project useful, please consider giving it a star!

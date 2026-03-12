@@ -30,3 +30,12 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Datasets (large data - not tracked in git)
+dataset_yolo/
+dataset_yolo_split/
+scripts/images/
+scripts/labels/
+
+# Critical moments output
+critical_moments/

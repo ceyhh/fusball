@@ -1,20 +1,20 @@
 @echo off
-REM ⚽ AI Destekli Futbol Analiz Aracı - Hızlı Başlangıç
-REM Bu script main.py'yi otomatik olarak çalıştırır
+REM AI-Powered Football Analysis Tool - Quick Start
+REM This script automatically runs main.py
 
 echo.
 echo ============================================================
-echo         ⚽ AI FUTBOL ANALİZ ARACI - HIZLI BAŞLANGIÇ
+echo         AI FOOTBALL ANALYSIS TOOL - QUICK START
 echo ============================================================
 echo.
 
-REM Virtual Environment'ı aktifleştir
-call .venv\Scripts\activate.bat
+REM Virtual Environment activation
+call .venv\\Scripts\\activate.bat
 
-REM Programı çalıştır
+REM Run program
 python main.py
 
 echo.
-echo ✅ Program kapatıldı.
+echo [CLOSED] Program closed.
 echo.
 pause
