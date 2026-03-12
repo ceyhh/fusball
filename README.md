@@ -7,12 +7,8 @@ An AI-powered futsal video analysis application with semantic segmentation, auto
 - ✅ **Auto Setup**: Virtual environment and all dependencies installed automatically on first run
 - 🎯 **Goal Detection**: Automatic detection of both goals using multiple methods
 - 🏃 **Player Tracking**: ByteTrack-based player ID assignment with movement trails
-- ⚪ **Ball Tracking**: Dual system — YOLO segmentation + HSV white color detection
-- 🎨 **Image Enhancement**: CLAHE, denoising, bilateral filtering, sharpening pipeline
 - 🚀 **GPU Support**: Automatic CUDA acceleration if an NVIDIA GPU is available
 - 🔍 **Semantic Segmentation**: Custom-trained YOLOv8 segmentation model
-- 🕐 **Critical Moments**: Automatic extraction and saving of key events
-- 🌍 **YOLO-World**: Open-vocabulary object detection support
 - 🗂️ **Dataset Tools**: Scripts for active labeling, frame extraction, and dataset cleaning
 
 ## 📋 Requirements
@@ -51,14 +47,8 @@ On first run the program automatically:
 
 ### AI Models
 - **Custom YOLOv8 Segmentation**: Trained on the custom futsal dataset (ball, player, goal)
-- **YOLOv8-World**: Open-vocabulary detection for flexible object queries
 - **Fallback chain**: Large → Medium → Small → Nano segmentation models
 - **GPU Acceleration**: 5–10× faster with CUDA
-
-### Ball Detection
-- Dual pipeline: YOLO Segmentation + HSV white color filtering
-- Tuned for very small balls (30–7000 px²)
-- Circularity validation (>0.3)
 
 ### Player Tracking
 - ByteTrack continuous ID tracking
@@ -72,14 +62,6 @@ On first run the program automatically:
 4. **Manual** — interactive 4-point polygon selection
 
 ## 🛠️ Technical Details
-
-### Image Enhancement Pipeline
-- CLAHE contrast enhancement (`clipLimit=8.0`)
-- Fast Non-Local Means denoising
-- Bilateral filtering
-- Unsharp masking
-- Gamma correction (γ = 1.25)
-- Multi-pass sharpening
 
 ### Performance
 - Frame-by-frame processing for maximum accuracy
@@ -97,7 +79,6 @@ fusball/
 ├── video_to_frames.py       # Frame extraction utility
 ├── find_halisaha.py         # Field-finder helper
 ├── clean_bad_labels.py      # Dataset label cleaner
-├── make_yoloworld_model.py  # YOLO-World model builder
 ├── scripts/
 │   ├── active_labeling_gui.py  # Active learning labeling GUI
 │   └── list_halisaha.py        # Field listing utility
