@@ -40,8 +40,7 @@ On first run the program automatically:
 | Key | Action |
 |-----|--------|
 | **Q** / **ESC** | Stop analysis |
-| **Left-Click** | Add goal point (manual mode) |
-| **Right-Click** | Remove last point (manual mode) |
+
 
 ## 📊 Feature Details
 
